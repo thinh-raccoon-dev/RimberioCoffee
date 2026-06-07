@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Rimberio Coffee – Enjoy your morning coffee. 100% natural from garden. Order now from $4.99." />
+  <meta name="keywords" content="coffee, rimberio, morning coffee, natural coffee, order coffee" />
+  <meta name="author" content="Rimberio Coffee" />
+  <title>Rimberio Coffee – Enjoy Your Morning Coffee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --brown-dark:   #5C3D2E;
+      --brown-mid:    #8B6F47;
+      --brown-light:  #B8936A;
+      --beige:        #F5E6D3;
+      --beige-dark:   #EDD9C0;
+      --cream:        #FDF8F3;
+      --text-dark:    #333333;
+      --text-gray:    #999999;
+      --white:        #FFFFFF;
+      --shadow-sm:    0 2px 12px rgba(92,61,46,.08);
+      --shadow-md:    0 8px 32px rgba(92,61,46,.15);
+      --shadow-lg:    0 20px 60px rgba(92,61,46,.20);
+      --radius-sm:    8px;
+      --radius-md:    16px;
+      --radius-lg:    32px;
+      --radius-full:  9999px;
+      --transition:   0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-dark);
+      background: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    /* =============================================
+       CURSOR GLOW
+    ============================================= */
+    .cursor-glow {
+      position: fixed;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,147,106,.10) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      transform: translate(-50%, -50%);
+      top: -240px;
+      left: -240px;
+      will-change: transform;
+    }
+
+    /* =============================================
+       HEADER / NAV
+    ============================================= */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow var(--transition), background var(--transition);
+    }
+    .header.scrolled {
+      box-shadow: 0 4px 24px rgba(92,61,46,.13);
+    }
+
+    .nav {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    /* Logo */
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--brown-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--transition);
+    }
+    .nav-logo:hover .logo-icon { transform: rotate(-10deg) scale(1.08); }
+    .logo-icon svg { width: 22px; height: 22px; }
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+      letter-spacing: 0.01em;
+    }
+
+    /* Nav links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      text-decoration: none;
+      position: relative;
+      transition: color var(--transition);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--brown-dark);
+      border-radius: 2px;
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: var(--brown-dark); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* Nav actions */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .btn-order-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 22px;
+      background: var(--brown-dark);
+      color: var(--white);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .btn-order-nav:hover {
+      background: #4a3025;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(92,61,46,.30);
+    }
+    .btn-user {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--beige-dark);
+      background: var(--cream);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .btn-user:hover {
+      border-color: var(--brown-mid);
+      background: var(--beige);
+    }
+    .btn-user svg { width: 18px; height: 18px; color: var(--brown-mid); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      border: none;
+      background: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--brown-dark);
+      border-radius: 2px;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      padding: 20px 32px 28px;
+      box-shadow: 0 8px 24px rgba(92,61,46,.12);
+      z-index: 999;
+      flex-direction: column;
+      gap: 4px;
+      transform: translateY(-20px);
+      opacity: 0;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+    .mobile-menu.open {
+      display: flex;
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .mobile-menu a {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      text-decoration: none;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--beige);
+      transition: color var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--brown-dark); }
+    .mobile-menu .btn-order-nav {
+      margin-top: 16px;
+      justify-content: center;
+    }
+
+    /* =============================================
+       HERO SECTION
+    ============================================= */
+    .hero {
+      padding-top: 72px;
+      min-height: 100vh;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 560px;
+      height: 560px;
+      background: radial-gradient(circle, var(--beige) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: -80px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, var(--beige-dark) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 60px 32px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* --- Left: Image side --- */
+    .hero-image-col {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+    }
+
+    .hero-image-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      will-change: transform;
+    }
+
+    .hero-circle-bg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle at 40% 40%, var(--beige) 0%, var(--beige-dark) 100%);
+      border-radius: 50%;
+      z-index: 0;
+      will-change: transform;
+    }
+
+    .hero-splash {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 460px;
+      height: 460px;
+      z-index: 1;
+      opacity: 0.18;
+      will-change: transform;
+    }
+
+    .hero-cup-container {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .coffee-cup-svg {
+      width: 280px;
+      height: 300px;
+      filter: drop-shadow(0 24px 40px rgba(92,61,46,.30));
+      will-change: transform;
+    }
+
+    /* Floating badges */
+    .badge-float {
+      position: absolute;
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--brown-dark);
+      z-index: 4;
+      will-change: transform;
+    }
+    .badge-float .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brown-dark);
+      flex-shrink: 0;
+    }
+    .badge-hot  { top: 10%; left: 0; }
+    .badge-nat  { bottom: 15%; right: 0; }
+
+    /* Decorative beans */
+    .bean-deco {
+      position: absolute;
+      z-index: 3;
+      opacity: 0.55;
+      will-change: transform;
+    }
+    .bean-deco-1 { top: 5%;  right: 10%; }
+    .bean-deco-2 { bottom: 8%; left: 8%; }
+    .bean-deco-3 { top: 55%; right: 4%; }
+
+    /* --- Right: Text side --- */
+    .hero-text-col {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      will-change: transform;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--brown-mid);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .hero-label-line {
+      width: 32px;
+      height: 2px;
+      background: var(--brown-mid);
+      border-radius: 2px;
+    }
+
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      font-weight: 900;
+      color: var(--brown-dark);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--brown-mid);
+    }
+
+    .hero-subtext {
+      font-size: 1rem;
+      color: var(--text-gray);
+      line-height: 1.75;
+      max-width: 400px;
+    }
+
+    /* Price badge */
+    .price-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 2px dashed var(--brown-mid);
+      border-radius: var(--radius-full);
+      padding: 10px 22px;
+      background: var(--beige);
+      width: fit-content;
+    }
+    .price-badge-label {
+      font-size: 0.78rem;
+      color: var(--brown-mid);
+      font-weight: 500;
+    }
+    .price-badge-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+    }
+    .price-badge-icon { font-size: 1.1rem; }
+
+    /* CTA Button */
+    .btn-order-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 36px;
+      background: var(--brown-dark);
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      text-decoration: none;
+      width: fit-content;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-order-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.12) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .btn-order-hero:hover {
+      background: #4a3025;
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 32px rgba(92,61,46,.35);
+    }
+    .btn-order-hero:hover::before { opacity: 1; }
+    .btn-order-hero:active { transform: translateY(0) scale(0.98); }
+
+    .arrow-icon {
+      width: 20px;
+      height: 20px;
+      background: rgba(255,255,255,.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--transition);
+    }
+    .btn-order-hero:hover .arrow-icon { transform: translateX(4px); }
+
+    .text-bean-deco {
+      position: absolute;
+      right: -30px;
+      top: 20%;
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    /* =============================================
+       STATISTICS SECTION
+    ============================================= */
+    .stats {
+      background: var(--white);
+      padding: 56px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .stats::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--beige-dark), var(--brown-light), var(--beige-dark), transparent);
+    }
+
+    .stats-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 32px 24px;
+      position: relative;
+      text-align: center;
+    }
+    .stat-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 25%;
+      height: 50%;
+      width: 1px;
+      background: var(--beige-dark);
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      color: var(--brown-dark);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--brown-mid);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    .stat-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--beige);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+      will-change: transform;
+    }
+    .stat-icon svg { width: 18px; height: 18px; }
+
+    /* =============================================
+       FEATURED SECTION
+    ============================================= */
+    .featured {
+      background:
+        linear-gradient(rgba(253, 248, 243, 0.70), rgba(253, 248, 243, 0.74)),
+        url('src_img/background1.jpg') center / cover no-repeat fixed;
+      padding: 80px 32px;
+      overflow: hidden;
+    }
+    .featured-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brown-mid);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700;
+      color: var(--brown-dark);
+      line-height: 1.25;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+      position: relative;
+      will-change: transform;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-img {
+      height: 220px;
+      background: var(--beige);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-img svg {
+      width: 120px;
+      height: 120px;
+      transition: transform var(--transition);
+    }
+    .card:hover .card-img svg { transform: scale(1.08); }
+
+    .card-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition);
+    }
+    .card:hover .card-photo { transform: scale(1.08); }
+
+    .card-img-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0.3;
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--brown-dark);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+    }
+
+    .card-body {
+      padding: 24px;
+    }
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+      margin-bottom: 6px;
+    }
+    .card-desc {
+      font-size: 0.83rem;
+      color: var(--text-gray);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+    }
+    .card-price span {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--text-gray);
+    }
+    .btn-add {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--brown-dark);
+      color: var(--white);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      line-height: 1;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .btn-add:hover {
+      background: #4a3025;
+      transform: scale(1.12) rotate(90deg);
+    }
+
+    .card-stars {
+      display: flex;
+      gap: 2px;
+      margin-bottom: 12px;
+    }
+    .star { color: #F4B942; font-size: 0.8rem; }
+
+    /* =============================================
+       NEWSLETTER / CTA BANNER
+    ============================================= */
+    .cta-banner {
+      background: var(--brown-dark);
+      padding: 72px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 400px;
+      height: 400px;
+      background: rgba(255,255,255,.03);
+      border-radius: 50%;
+    }
+    .cta-banner::after {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      left: -60px;
+      width: 280px;
+      height: 280px;
+      background: rgba(255,255,255,.04);
+      border-radius: 50%;
+    }
+
+    .cta-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .cta-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brown-light);
+      margin-bottom: 16px;
+    }
+    .cta-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+    .cta-sub {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,.6);
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+    .cta-form {
+      display: flex;
+      gap: 0;
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,.2);
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .cta-input {
+      flex: 1;
+      padding: 14px 22px;
+      border: none;
+      outline: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      background: var(--white);
+    }
+    .cta-submit {
+      padding: 14px 26px;
+      background: var(--brown-light);
+      color: var(--white);
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition);
+      white-space: nowrap;
+    }
+    .cta-submit:hover { background: var(--brown-mid); }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      background: #1a0f09;
+      color: rgba(255,255,255,.55);
+      padding: 40px 32px;
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .footer-logo-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--brown-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .footer-logo-icon svg { width: 16px; height: 16px; }
+    .footer-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: rgba(255,255,255,.8);
+    }
+    .footer-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .footer-links a {
+      font-size: 0.83rem;
+      color: rgba(255,255,255,.45);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-copy {
+      font-size: 0.8rem;
+    }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 1024px) {
+      .hero-inner { gap: 40px; }
+      .hero-circle-bg { width: 340px; height: 340px; }
+      .hero-splash { width: 380px; height: 380px; }
+      .coffee-cup-svg { width: 230px; height: 250px; }
+    }
+
+    @media (max-width: 768px) {
+      .nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .btn-order-nav { display: none; }
+      .hamburger { display: flex; }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        padding: 40px 20px 60px;
+        gap: 40px;
+        text-align: center;
+      }
+      .hero-image-col { order: 1; }
+      .hero-text-col  { order: 2; align-items: center; }
+      .hero-subtext   { max-width: 100%; }
+      .hero-label     { justify-content: center; }
+      .hero-circle-bg { width: 300px; height: 300px; }
+      .hero-splash    { width: 340px; height: 340px; }
+      .coffee-cup-svg { width: 200px; height: 220px; }
+      .text-bean-deco { display: none; }
+
+      .stats { padding: 40px 20px; }
+      .featured { padding: 60px 20px; }
+      .cards-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+
+      .footer-inner { flex-direction: column; align-items: center; text-align: center; }
+      .footer-links { flex-wrap: wrap; justify-content: center; gap: 16px; }
+    }
+
+    @media (max-width: 480px) {
+      .stats-inner { grid-template-columns: 1fr; }
+      .stat-item::after { display: none; }
+      .stat-item { padding: 20px 0; }
+      .hero-circle-bg { width: 260px; height: 260px; }
+      .hero-splash    { width: 300px; height: 300px; }
+      .coffee-cup-svg { width: 180px; height: 200px; }
+      .badge-hot  { top: 2%; left: -4px; font-size: 0.72rem; }
+      .badge-nat  { bottom: 4%; right: -4px; font-size: 0.72rem; }
+      .cta-form { flex-direction: column; border-radius: var(--radius-md); }
+      .cta-input, .cta-submit { border-radius: var(--radius-md) !important; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Cursor glow orb -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <nav class="nav">
+
+      <a href="#" class="nav-logo" aria-label="Rimberio Coffee Home">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="12" cy="12" rx="9" ry="6.5" fill="none" stroke="white" stroke-width="1.5"/>
+            <path d="M12 5.5 C9 8, 9 16, 12 18.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M12 5.5 C15 8, 15 16, 12 18.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="logo-text">Rimberio Coffee</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#stories">Stories</a></li>
+        <li><a href="#coffee">Coffee</a></li>
+        <li><a href="#equipment">Equipment</a></li>
+        <li><a href="#store">Store</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#order" class="btn-order-nav">Order Now</a>
+        <button class="btn-user" aria-label="User account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#stories" onclick="closeMobileMenu()">Stories</a>
+      <a href="#coffee"  onclick="closeMobileMenu()">Coffee</a>
+      <a href="#equipment" onclick="closeMobileMenu()">Equipment</a>
+      <a href="#store"   onclick="closeMobileMenu()">Store</a>
+      <a href="#order" class="btn-order-nav" onclick="closeMobileMenu()">Order Now</a>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="stories">
+    <div class="hero-inner">
+
+      <!-- Left: Coffee Image -->
+      <div class="hero-image-col">
+        <div class="hero-image-wrapper">
+
+          <div class="hero-circle-bg"></div>
+
+          <svg class="hero-splash" viewBox="0 0 460 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="230" cy="230" r="210" stroke="#8B6F47" stroke-width="1" stroke-dasharray="18 10" opacity="0.5"/>
+            <circle cx="230" cy="230" r="190" stroke="#B8936A" stroke-width="0.7" stroke-dasharray="8 14" opacity="0.35"/>
+            <circle cx="230" cy="230" r="226" stroke="#5C3D2E" stroke-width="0.5" stroke-dasharray="4 16" opacity="0.25"/>
+          </svg>
+
+          <div class="hero-cup-container">
+            <svg class="coffee-cup-svg" viewBox="0 0 280 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="140" cy="258" rx="96" ry="14" fill="#C4956A" opacity="0.4"/>
+              <ellipse cx="140" cy="255" rx="90" ry="10" fill="#D4A574"/>
+              <rect x="58" y="248" width="164" height="9" rx="4.5" fill="#B8936A"/>
+              <ellipse cx="143" cy="245" rx="68" ry="8" fill="rgba(92,61,46,.18)"/>
+              <path d="M76 140 L90 242 Q140 254 190 242 L204 140 Z" fill="#1a0f09"/>
+              <path d="M76 140 L90 242 Q140 254 190 242 L204 140 Z" fill="url(#cupGrad)"/>
+              <path d="M84 150 L94 230 Q110 240 128 238 L118 150 Z" fill="rgba(255,255,255,.05)"/>
+              <ellipse cx="140" cy="140" rx="64" ry="12" fill="#2d1a10"/>
+              <ellipse cx="140" cy="136" rx="64" ry="12" fill="#3a2215"/>
+              <ellipse cx="140" cy="133" rx="60" ry="10" fill="#1a0f09"/>
+              <ellipse cx="140" cy="133" rx="56" ry="9" fill="#2d1409"/>
+              <ellipse cx="140" cy="133" rx="48" ry="7.5" fill="#4a2010"/>
+              <path d="M140 126 Q148 130 140 140 Q132 130 140 126" fill="#C4834A" opacity="0.6"/>
+              <path d="M140 127 L140 139" stroke="#C4834A" stroke-width="0.8" opacity="0.5"/>
+              <path d="M136 130 Q140 129 144 130" stroke="#C4834A" stroke-width="0.6" opacity="0.4"/>
+              <path d="M135 133 Q140 131 145 133" stroke="#C4834A" stroke-width="0.6" opacity="0.4"/>
+              <path d="M204 165 Q234 165 234 188 Q234 211 204 211" stroke="#2d1a10" stroke-width="10" fill="none" stroke-linecap="round"/>
+              <path d="M204 165 Q228 165 228 188 Q228 208 204 211" stroke="#3a2215" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <path d="M118 120 Q112 108 118 96 Q124 84 118 72" stroke="#B8936A" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5">
+                <animate attributeName="opacity" values="0.5;0.1;0.5" dur="2.5s" repeatCount="indefinite"/>
+                <animate attributeName="d" values="M118 120 Q112 108 118 96 Q124 84 118 72;M118 120 Q115 108 118 96 Q121 84 118 72;M118 120 Q112 108 118 96 Q124 84 118 72" dur="2.5s" repeatCount="indefinite"/>
+              </path>
+              <path d="M140 116 Q134 102 140 88 Q146 74 140 60" stroke="#B8936A" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5">
+                <animate attributeName="opacity" values="0.5;0.1;0.5" dur="3s" repeatCount="indefinite" begin="0.5s"/>
+              </path>
+              <path d="M162 120 Q168 108 162 96 Q156 84 162 72" stroke="#B8936A" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5">
+                <animate attributeName="opacity" values="0.5;0.1;0.5" dur="2.8s" repeatCount="indefinite" begin="0.8s"/>
+              </path>
+              <defs>
+                <linearGradient id="cupGrad" x1="76" y1="140" x2="204" y2="242" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="rgba(255,255,255,.07)"/>
+                  <stop offset="100%" stop-color="rgba(0,0,0,.1)"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <div class="badge-float badge-hot">
+            <div class="badge-dot"></div>
+            Hot Brew
+          </div>
+          <div class="badge-float badge-nat">
+            <div class="badge-dot" style="background:#8B6F47"></div>
+            100% Natural
+          </div>
+
+          <div class="bean-deco bean-deco-1">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <ellipse cx="18" cy="18" rx="14" ry="9" stroke="#5C3D2E" stroke-width="1.5" fill="none"/>
+              <path d="M18 9 C14 13 14 23 18 27" stroke="#5C3D2E" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+              <path d="M18 9 C22 13 22 23 18 27" stroke="#5C3D2E" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <div class="bean-deco bean-deco-2">
+            <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+              <ellipse cx="18" cy="18" rx="14" ry="9" stroke="#8B6F47" stroke-width="1.5" fill="none" transform="rotate(40 18 18)"/>
+              <path d="M18 9 C14 13 14 23 18 27" stroke="#8B6F47" stroke-width="1.5" stroke-linecap="round" fill="none" transform="rotate(40 18 18)"/>
+              <path d="M18 9 C22 13 22 23 18 27" stroke="#8B6F47" stroke-width="1.5" stroke-linecap="round" fill="none" transform="rotate(40 18 18)"/>
+            </svg>
+          </div>
+          <div class="bean-deco bean-deco-3">
+            <svg width="22" height="22" viewBox="0 0 36 36" fill="none">
+              <ellipse cx="18" cy="18" rx="14" ry="9" stroke="#5C3D2E" stroke-width="1.5" fill="none" transform="rotate(-25 18 18)"/>
+              <path d="M18 9 C14 13 14 23 18 27" stroke="#5C3D2E" stroke-width="1.5" stroke-linecap="round" fill="none" transform="rotate(-25 18 18)"/>
+              <path d="M18 9 C22 13 22 23 18 27" stroke="#5C3D2E" stroke-width="1.5" stroke-linecap="round" fill="none" transform="rotate(-25 18 18)"/>
+            </svg>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right: Text content -->
+      <div class="hero-text-col" style="position:relative;">
+
+        <div class="text-bean-deco">
+          <svg width="260" height="260" viewBox="0 0 260 260" fill="none">
+            <ellipse cx="130" cy="130" rx="110" ry="72" stroke="#5C3D2E" stroke-width="2" fill="none" transform="rotate(-15 130 130)"/>
+            <path d="M130 58 C100 90 100 170 130 202" stroke="#5C3D2E" stroke-width="2" stroke-linecap="round" fill="none" transform="rotate(-15 130 130)"/>
+            <path d="M130 58 C160 90 160 170 130 202" stroke="#5C3D2E" stroke-width="2" stroke-linecap="round" fill="none" transform="rotate(-15 130 130)"/>
+          </svg>
+        </div>
+
+        <div class="hero-label">
+          <span class="hero-label-line"></span>
+          Fresh Every Morning
+        </div>
+
+        <h1 class="hero-headline">
+          Enjoy Your<br />
+          <em>Morning</em> Coffee
+        </h1>
+
+        <p class="hero-subtext">
+          Boost your productivity and build your mood with a cup of coffee in the morning.
+          100% natural from garden.
+        </p>
+
+        <div class="price-badge">
+          <span class="price-badge-icon">☕</span>
+          <span class="price-badge-label">Start at</span>
+          <span class="price-badge-value">$4.99</span>
+        </div>
+
+        <a href="#order" class="btn-order-hero">
+          Order Now
+          <span class="arrow-icon">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M2 6h8M7 3l3 3-3 3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATISTICS ============ -->
+  <section class="stats">
+    <div class="stats-inner">
+
+      <div class="stat-item">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8B6F47" stroke-width="1.8">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+        </div>
+        <div class="stat-number" data-target="1000" data-suffix="K+">0</div>
+        <div class="stat-label">Reviews</div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8B6F47" stroke-width="1.8">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+        </div>
+        <div class="stat-number" data-target="5000" data-suffix="K+">0</div>
+        <div class="stat-label">Best Selling</div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8B6F47" stroke-width="1.8">
+            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+            <rect x="9" y="3" width="6" height="4" rx="1"/>
+            <line x1="9" y1="12" x2="15" y2="12"/>
+            <line x1="9" y1="16" x2="13" y2="16"/>
+          </svg>
+        </div>
+        <div class="stat-number" data-target="150" data-suffix="+">0</div>
+        <div class="stat-label">Menus</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ FEATURED COFFEE ============ -->
+  <section class="featured" id="coffee">
+    <div class="featured-inner">
+      <div class="section-header">
+        <div class="section-tag">Our Signature Blends</div>
+        <h2 class="section-title">Crafted with Passion,<br/>Served with Love</h2>
+      </div>
+
+      <div class="cards-grid">
+
+        <div class="card">
+          <div class="card-img">
+            <img class="card-photo" src="src_img/Classic_Espresso.jpg" alt="Classic Espresso" loading="lazy" />
+            <span class="card-tag">Best Seller</span>
+          </div>
+          <div class="card-body">
+            <div class="card-stars">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <div class="card-name">Classic Espresso</div>
+            <div class="card-desc">Rich, bold, and perfectly extracted. The foundation of great coffee culture.</div>
+            <div class="card-footer">
+              <div class="card-price">$4.99 <span>/ cup</span></div>
+              <button class="btn-add" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-img">
+            <img class="card-photo" src="src_img/Cold_Brew_Delight.jpg" alt="Cold Brew Delight" loading="lazy" />
+            <span class="card-tag">New</span>
+          </div>
+          <div class="card-body">
+            <div class="card-stars">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star" style="color:#ddd">★</span>
+            </div>
+            <div class="card-name">Cold Brew Delight</div>
+            <div class="card-desc">Smooth and refreshing. Slow-steeped for 24 hours for the ultimate cold coffee experience.</div>
+            <div class="card-footer">
+              <div class="card-price">$5.99 <span>/ cup</span></div>
+              <button class="btn-add" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-img">
+            <img class="card-photo" src="src_img/Silk_Cappuccino.jpg" alt="Silk Cappuccino" loading="lazy" />
+            <span class="card-tag">Popular</span>
+          </div>
+          <div class="card-body">
+            <div class="card-stars">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <div class="card-name">Silk Cappuccino</div>
+            <div class="card-desc">Velvety microfoam milk artfully layered with our house espresso blend.</div>
+            <div class="card-footer">
+              <div class="card-price">$5.49 <span>/ cup</span></div>
+              <button class="btn-add" aria-label="Add to cart">+</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA BANNER ============ -->
+  <section class="cta-banner" id="order">
+    <div class="cta-inner">
+      <div class="cta-tag">Stay Connected</div>
+      <h2 class="cta-title">Get Your Daily Dose<br />of Coffee Inspiration</h2>
+      <p class="cta-sub">Subscribe for exclusive offers, new menu drops, and morning brew tips delivered to your inbox.</p>
+      <form class="cta-form" onsubmit="handleSubscribe(event)">
+        <input class="cta-input" type="email" placeholder="Enter your email address" required aria-label="Email address" />
+        <button class="cta-submit" type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="footer-inner">
+      <a href="#" class="footer-logo">
+        <div class="footer-logo-icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <ellipse cx="12" cy="12" rx="9" ry="6.5" stroke="white" stroke-width="1.5" fill="none"/>
+            <path d="M12 5.5 C9 8, 9 16, 12 18.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M12 5.5 C15 8, 15 16, 12 18.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="footer-logo-text">Rimberio Coffee</span>
+      </a>
+
+      <ul class="footer-links">
+        <li><a href="#stories">Stories</a></li>
+        <li><a href="#coffee">Coffee</a></li>
+        <li><a href="#equipment" id="equipment">Equipment</a></li>
+        <li><a href="#store" id="store">Store</a></li>
+        <li><a href="#">Privacy</a></li>
+      </ul>
+
+      <p class="footer-copy">&copy; 2026 Rimberio Coffee. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ============ GSAP CDN ============ -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/SplitText.min.js"></script>
+
+  <!-- ============ JAVASCRIPT ============ -->
+  <script>
+    /* ---- Register GSAP plugins ---- */
+    gsap.registerPlugin(ScrollTrigger, SplitText);
+
+    /* ---- Reduced motion check ---- */
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* =============================================
+       CURSOR GLOW
+    ============================================= */
+    const glowEl = document.getElementById('cursorGlow');
+    const glowXTo = gsap.quickTo(glowEl, 'x', { duration: 0.9, ease: 'power3' });
+    const glowYTo = gsap.quickTo(glowEl, 'y', { duration: 0.9, ease: 'power3' });
+    window.addEventListener('mousemove', e => {
+      glowXTo(e.clientX);
+      glowYTo(e.clientY);
+    }, { passive: true });
+
+    /* =============================================
+       HEADER SCROLL EFFECT
+    ============================================= */
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    /* =============================================
+       MOBILE MENU
+    ============================================= */
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    function closeMobileMenu() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* =============================================
+       SMOOTH SCROLL (via GSAP ScrollToPlugin fallback to native)
+    ============================================= */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+        }
+      });
+    });
+
+    /* =============================================
+       ADD TO CART FEEDBACK
+    ============================================= */
+    document.querySelectorAll('.btn-add').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const orig = btn.textContent;
+        gsap.timeline()
+          .to(btn, { scale: 0.85, duration: 0.1, ease: 'power2.in' })
+          .to(btn, { scale: 1.15, duration: 0.2, ease: 'back.out(3)' })
+          .to(btn, { scale: 1, duration: 0.15 });
+        btn.textContent = '✓';
+        btn.style.background = '#4CAF50';
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.style.background = '';
+        }, 1200);
+      });
+    });
+
+    /* =============================================
+       NEWSLETTER SUBSCRIBE
+    ============================================= */
+    function handleSubscribe(e) {
+      e.preventDefault();
+      const input  = e.target.querySelector('input');
+      const button = e.target.querySelector('button');
+      const origText = button.textContent;
+      gsap.fromTo(button, { scale: 0.95 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' });
+      button.textContent = '✓ Subscribed!';
+      button.style.background = '#4CAF50';
+      input.value = '';
+      setTimeout(() => {
+        button.textContent = origText;
+        button.style.background = '';
+      }, 2500);
+    }
+
+    /* =============================================
+       CINEMATIC ANIMATIONS (skip if reduced motion)
+    ============================================= */
+    if (!prefersReducedMotion) {
+
+      /* ---- NAV entrance ---- */
+      gsap.from('.nav-logo', {
+        autoAlpha: 0, x: -24, duration: 0.8, ease: 'power3.out', delay: 0.1
+      });
+      gsap.from('.nav-links li', {
+        autoAlpha: 0, y: -16, stagger: 0.08, duration: 0.6, ease: 'power3.out', delay: 0.2
+      });
+      gsap.from('.btn-order-nav, .btn-user', {
+        autoAlpha: 0, x: 20, stagger: 0.08, duration: 0.6, ease: 'power3.out', delay: 0.35
+      });
+
+      /* ---- HERO master timeline ---- */
+      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+      /* Image side sequence */
+      heroTl
+        .from('.hero-circle-bg', {
+          scale: 0, autoAlpha: 0, duration: 1.1, ease: 'back.out(1.3)'
+        })
+        .from('.hero-splash', {
+          scale: 0.4, autoAlpha: 0, duration: 1.2, ease: 'power2.out'
+        }, '<0.15')
+        .from('.coffee-cup-svg', {
+          y: 90, scale: 0.55, autoAlpha: 0, duration: 1.0, ease: 'back.out(1.6)'
+        }, '<0.25')
+        .from('.badge-hot', {
+          x: -50, autoAlpha: 0, duration: 0.65, ease: 'back.out(2.5)'
+        }, '<0.45')
+        .from('.badge-nat', {
+          x: 50, autoAlpha: 0, duration: 0.65, ease: 'back.out(2.5)'
+        }, '<0.1')
+        .from('.bean-deco-1', {
+          scale: 0, autoAlpha: 0, rotation: -45, duration: 0.5, ease: 'back.out(3)'
+        }, '<0.05')
+        .from('.bean-deco-2', {
+          scale: 0, autoAlpha: 0, rotation: 45, duration: 0.5, ease: 'back.out(3)'
+        }, '<0.08')
+        .from('.bean-deco-3', {
+          scale: 0, autoAlpha: 0, rotation: -30, duration: 0.5, ease: 'back.out(3)'
+        }, '<0.08');
+
+      /* Text side — label line draws in */
+      heroTl.from('.hero-label-line', {
+        width: 0, duration: 0.55, ease: 'power2.inOut'
+      }, 0.5);
+      heroTl.from('.hero-label', {
+        autoAlpha: 0, x: -18, duration: 0.5
+      }, '<0.15');
+
+      /* Headline — SplitText character reveal */
+      const headlineSplit = SplitText.create('.hero-headline', { type: 'chars,words' });
+      heroTl.from(headlineSplit.chars, {
+        autoAlpha: 0,
+        y: 48,
+        rotationX: -80,
+        transformOrigin: '0% 50% -40px',
+        stagger: 0.018,
+        duration: 0.65,
+        ease: 'back.out(1.8)'
+      }, '<0.1');
+
+      /* Subtext, badge, button */
+      heroTl
+        .from('.hero-subtext', {
+          autoAlpha: 0, y: 28, duration: 0.65
+        }, '<0.35')
+        .from('.price-badge', {
+          scale: 0, autoAlpha: 0, duration: 0.5, ease: 'back.out(2.5)'
+        }, '<0.2')
+        .from('.btn-order-hero', {
+          y: 24, autoAlpha: 0, duration: 0.5, ease: 'back.out(1.8)'
+        }, '<0.15');
+
+      /* ---- CONTINUOUS floating animations ---- */
+
+      /* Splash ring slow rotation */
+      gsap.to('.hero-splash', {
+        rotation: 360,
+        duration: 28,
+        repeat: -1,
+        ease: 'none',
+        transformOrigin: 'center center'
+      });
+
+      /* Cup gentle bob */
+      gsap.to('.coffee-cup-svg', {
+        y: -14,
+        duration: 3.2,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        delay: 1.4
+      });
+
+      /* Badges float */
+      gsap.to('.badge-hot', {
+        y: -14,
+        rotation: 2,
+        duration: 2.4,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        delay: 1.6
+      });
+      gsap.to('.badge-nat', {
+        y: 12,
+        rotation: -2,
+        duration: 2.0,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        delay: 2.0
+      });
+
+      /* Bean decos orbit */
+      gsap.to('.bean-deco-1', {
+        y: -20, rotation: 14, duration: 5.2, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 1.8
+      });
+      gsap.to('.bean-deco-2', {
+        y: 16, rotation: -10, duration: 4.6, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 2.2
+      });
+      gsap.to('.bean-deco-3', {
+        y: -13, rotation: 12, duration: 6.1, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 1.2
+      });
+
+      /* Price badge pulse */
+      gsap.to('.price-badge', {
+        boxShadow: '0 0 0 10px rgba(92,61,46,0)',
+        duration: 1.8,
+        repeat: -1,
+        ease: 'power2.out',
+        delay: 2.5,
+        onRepeat() {
+          gsap.set('.price-badge', { boxShadow: '0 0 0 0 rgba(92,61,46,.20)' });
+        }
+      });
+
+      /* ---- HERO mouse parallax ---- */
+      const heroSection = document.querySelector('.hero');
+      const imgXTo = gsap.quickTo('.hero-image-wrapper', 'x', { duration: 1.0, ease: 'power3' });
+      const imgYTo = gsap.quickTo('.hero-image-wrapper', 'y', { duration: 1.0, ease: 'power3' });
+      const txtXTo = gsap.quickTo('.hero-text-col',      'x', { duration: 1.3, ease: 'power3' });
+
+      heroSection.addEventListener('mousemove', e => {
+        const r  = heroSection.getBoundingClientRect();
+        const dx = (e.clientX - r.left  - r.width  / 2) / r.width;
+        const dy = (e.clientY - r.top   - r.height / 2) / r.height;
+        imgXTo(dx * 22);
+        imgYTo(dy * 14);
+        txtXTo(dx * -10);
+      }, { passive: true });
+
+      heroSection.addEventListener('mouseleave', () => {
+        gsap.to('.hero-image-wrapper', { x: 0, y: 0, duration: 1.2, ease: 'power3' });
+        gsap.to('.hero-text-col',      { x: 0,       duration: 1.4, ease: 'power3' });
+      });
+
+      /* ---- STATS section ---- */
+      gsap.set('.stat-item', { autoAlpha: 0, y: 48 });
+
+      ScrollTrigger.batch('.stat-item', {
+        onEnter: batch => gsap.to(batch, {
+          autoAlpha: 1, y: 0,
+          stagger: 0.16, duration: 0.85, ease: 'power3.out'
+        }),
+        start: 'top 82%',
+        once: true
+      });
+
+      /* Stat icons spin in */
+      ScrollTrigger.create({
+        trigger: '.stats',
+        start: 'top 80%',
+        once: true,
+        onEnter: () => gsap.from('.stat-icon', {
+          scale: 0, rotation: -180,
+          stagger: 0.16, duration: 0.7, ease: 'back.out(2.2)', delay: 0.2
+        })
+      });
+
+      /* Counter animation */
+      function animateCounter(el) {
+        const raw     = parseInt(el.dataset.target, 10);
+        const suffix  = el.dataset.suffix || '';
+        const isK     = raw >= 1000;
+        const target  = isK ? raw / 1000 : raw;
+        const obj     = { val: 0 };
+        gsap.to(obj, {
+          val: target,
+          duration: 1.85,
+          ease: 'power2.out',
+          onUpdate() {
+            el.textContent = isK
+              ? obj.val.toFixed(1) + suffix
+              : Math.floor(obj.val) + suffix;
+          }
+        });
+      }
+
+      ScrollTrigger.create({
+        trigger: '.stats',
+        start: 'top 75%',
+        once: true,
+        onEnter: () => document.querySelectorAll('.stat-number').forEach(animateCounter)
+      });
+
+      /* ---- FEATURED SECTION header ---- */
+      ScrollTrigger.create({
+        trigger: '.section-header',
+        start: 'top 82%',
+        once: true,
+        onEnter() {
+          const tagSplit   = SplitText.create('.section-tag',   { type: 'chars' });
+          const titleSplit = SplitText.create('.section-title', { type: 'words' });
+          const tl = gsap.timeline();
+          tl.from(tagSplit.chars, {
+            autoAlpha: 0, y: 20, stagger: 0.03, duration: 0.45, ease: 'power3.out'
+          })
+          .from(titleSplit.words, {
+            autoAlpha: 0, y: 36, stagger: 0.07, duration: 0.65, ease: 'power3.out'
+          }, '<0.15');
+        }
+      });
+
+      /* Cards stagger with rotation */
+      gsap.set('.card', { autoAlpha: 0, y: 64, rotation: 2 });
+
+      ScrollTrigger.batch('.card', {
+        onEnter: batch => gsap.to(batch, {
+          autoAlpha: 1, y: 0, rotation: 0,
+          stagger: 0.14, duration: 0.85, ease: 'power3.out'
+        }),
+        start: 'top 86%',
+        once: true
+      });
+
+      /* ---- CTA BANNER ---- */
+      ScrollTrigger.create({
+        trigger: '.cta-banner',
+        start: 'top 76%',
+        once: true,
+        onEnter() {
+          const ctaTitleSplit = SplitText.create('.cta-title', { type: 'lines' });
+          const tl = gsap.timeline();
+          tl.from('.cta-tag', { autoAlpha: 0, y: 24, duration: 0.5, ease: 'power3.out' })
+            .from(ctaTitleSplit.lines, {
+              autoAlpha: 0, y: 38, stagger: 0.1, duration: 0.7, ease: 'power3.out'
+            }, '<0.15')
+            .from('.cta-sub', { autoAlpha: 0, y: 22, duration: 0.55, ease: 'power3.out' }, '<0.2')
+            .from('.cta-form', {
+              autoAlpha: 0, y: 28, scale: 0.92, duration: 0.55, ease: 'back.out(1.6)'
+            }, '<0.15');
+        }
+      });
+
+      /* ---- FOOTER stagger ---- */
+      ScrollTrigger.create({
+        trigger: 'footer',
+        start: 'top 92%',
+        once: true,
+        onEnter: () => gsap.from('.footer-inner > *', {
+          autoAlpha: 0, y: 22, stagger: 0.1, duration: 0.55, ease: 'power2.out'
+        })
+      });
+
+    } /* end !prefersReducedMotion */
+
+  </script>
+
+</body>
+</html>
